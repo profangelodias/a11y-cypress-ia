@@ -1,0 +1,29 @@
+name: Auditoria de Acessibilidade (Cypress + OpenAI)
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  a11y-audit:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout do código
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Instalar dependências
+        run: npm install
+
+      - name: Rodar testes Cypress em modo Headless
+        run: npm run test:headless
+        env:
+          # Injeta a chave salva no repositório diretamente no ambiente da máquina virtual
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}

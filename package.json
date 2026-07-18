@@ -1,0 +1,34 @@
+{
+  "name": "a11y-cypress-ia",
+  "version": "1.0.0",
+  "description": "Auditoria Dinâmica com Cypress, BDD e Gemini API",
+  "homepage": "https://github.com/profangelodias/a11y-cypress-ia#readme",
+  "bugs": {
+    "url": "https://github.com/profangelodias/a11y-cypress-ia/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/profangelodias/a11y-cypress-ia.git"
+  },
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "test:ui": "cypress open",
+    "test:headless": "cypress run"
+  },
+  "devDependencies": {
+    "@bahmutov/cypress-esbuild-preprocessor": "^2.2.0",
+    "@google/generative-ai": "^0.11.0",
+    "cypress": "^15.14.1",
+    "cypress-cucumber-preprocessor": "^4.3.1",
+    "esbuild": "^0.20.0",
+    "openai": "^6.48.0"
+  },
+  "cypress-cucumber-preprocessor": {
+    "nonGlobalStepDefinitions": false,
+    "step_definitions": "cypress/e2e/steps"
+  }
+}
