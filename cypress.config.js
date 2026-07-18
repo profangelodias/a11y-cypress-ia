@@ -3,6 +3,9 @@ const cucumber = require("cypress-cucumber-preprocessor").default;
 const { OpenAI } = require("openai"); // 1. Adicionada a importação da OpenAI
 
 module.exports = defineConfig({
+  env: {
+    URL_DO_PR: "https://angelofdiasg.tech/a11y-bug",
+  },
   e2e: {
     specPattern: "**/*.feature",
     setupNodeEvents(on, config) {
